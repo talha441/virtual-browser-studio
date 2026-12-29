@@ -11,8 +11,23 @@ def build_command(profile="work",device="desktop",url="https://example.com",inco
     if incognito:cmd.append("--incognito")
     if kiosk:cmd.append("--kiosk")
     cmd.append(url);return cmd
+def terminal_browser(url="https://example.com"):
+    """Open a browser DIRECTLY inside the terminal (Termux/computer terminal).
+    No third-party viewer app. Uses w3m/lynx text browser; installs via pkg/apt if missing."""
+    import subprocess as sp
+    for name in ["w3m","lynx","links"]:
+        if shutil.which(name):
+            return sp.call([name,url])
+    if shutil.which("pkg"):
+        sp.call(["pkg","install","-y","w3m"])
+        return sp.call(["w3m",url])
+    print("Install a terminal browser first: pkg install w3m  (Termux)  or  sudo apt install w3m")
+    return 1
+
 def main():
-    a=argparse.ArgumentParser();a.add_argument("--profile",default="work");a.add_argument("--device",default="desktop",choices=list(DEVICES));a.add_argument("--url",default="https://example.com");a.add_argument("--incognito",action="store_true");a.add_argument("--kiosk",action="store_true");a.add_argument("--launch",action="store_true");x=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument("--profile",default="work");a.add_argument("--device",default="desktop",choices=list(DEVICES));a.add_argument("--url",default="https://example.com");a.add_argument("--incognito",action="store_true");a.add_argument("--kiosk",action="store_true");a.add_argument("--launch",action="store_true");a.add_argument("--gui",action="store_true",help="optional Chrome GUI instead of terminal browser");x=a.parse_args()
+    if not x.gui and not x.launch:
+        return terminal_browser(x.url)
     cmd=build_command(x.profile,x.device,x.url,x.incognito,x.kiosk);print(json.dumps({"browser":find_browser(),"command":cmd},indent=2))
     if x.launch:
         if not find_browser():print("Chrome/Chromium not found.");return 1

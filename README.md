@@ -7,6 +7,22 @@ Launch isolated virtual Chrome/Chromium browser profiles like separate computers
 ## ⚠️ Honest limits
 This is a professional launcher/manager and configuration tool. It does not contain Android, iOS, Windows or macOS. You must install the official emulator/hypervisor and use operating-system images you are licensed to use. iOS cannot legally/practically be virtualized on a Windows PC; iPhone cannot run a virtual Android phone; macOS may only be virtualized on Apple hardware under Apple's licence.
 
+## ⚡ Terminal Mode — সরাসরি terminal-এর ভিতরে browser, third-party app ছাড়া
+
+```bash
+git clone https://github.com/talha441/virtual-browser-studio.git
+```
+
+```bash
+cd virtual-browser-studio
+```
+
+```bash
+python virtualbrowser.py --url https://example.com
+```
+
+Browser সরাসরি Termux/computer terminal-এর ভিতরেই open হবে (w3m text browser, না থাকলে নিজে install করবে)। Chrome-এর মতো graphical screen terminal-এর ভিতরে আসা সম্ভব না — graphical চাইলে optional: `python virtualbrowser.py --gui --launch`।
+
 ## 🚀 Usage
 ```bash
 python virtualbrowser.py --profile work --device pixel --launch
