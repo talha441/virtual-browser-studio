@@ -25,8 +25,12 @@ def terminal_browser(url="https://example.com"):
     return 1
 
 def main():
-    a=argparse.ArgumentParser();a.add_argument("--profile",default="work");a.add_argument("--device",default="desktop",choices=list(DEVICES));a.add_argument("--url",default="https://example.com");a.add_argument("--incognito",action="store_true");a.add_argument("--kiosk",action="store_true");a.add_argument("--launch",action="store_true");a.add_argument("--gui",action="store_true",help="optional Chrome GUI instead of terminal browser");x=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument("--profile",default="work");a.add_argument("--device",default="desktop",choices=list(DEVICES));a.add_argument("--url",default="https://www.google.com");a.add_argument("--incognito",action="store_true");a.add_argument("--kiosk",action="store_true");a.add_argument("--launch",action="store_true");a.add_argument("--search",nargs="*",help="search Google directly: python virtualbrowser.py --search abu talha")
+    a.add_argument("--gui",action="store_true",help="optional Chrome GUI instead of terminal browser");x=a.parse_args()
     if not x.gui and not x.launch:
+        if x.search:
+            from urllib.parse import quote_plus
+            return terminal_browser("https://www.google.com/search?q="+quote_plus(" ".join(x.search)))
         return terminal_browser(x.url)
     cmd=build_command(x.profile,x.device,x.url,x.incognito,x.kiosk);print(json.dumps({"browser":find_browser(),"command":cmd},indent=2))
     if x.launch:

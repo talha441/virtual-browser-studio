@@ -18,7 +18,7 @@ cd virtual-browser-studio
 ```
 
 ```bash
-python virtualbrowser.py --url https://example.com
+python virtualbrowser.py
 ```
 
 Browser সরাসরি Termux/computer terminal-এর ভিতরেই open হবে (w3m text browser, না থাকলে নিজে install করবে)। Chrome-এর মতো graphical screen terminal-এর ভিতরে আসা সম্ভব না — graphical চাইলে optional: `python virtualbrowser.py --gui --launch`।
